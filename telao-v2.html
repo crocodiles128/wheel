@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170d22">
+  <title>Omterra | Telão CS</title>
+  <link rel="stylesheet" href="telao-v2.css?v=4">
+  <script src="telao-v2.js?v=8" defer></script>
+</head>
+<body>
+  <header class="display-header">
+    <div class="brand-lockup" aria-label="Omterra">
+      <span class="display-brand">omterra</span>
+      <span class="brand-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <span id="connectionStatus" class="connection-status" aria-live="polite">Conectando ao painel…</span>
+  </header>
+  <main>
+ 
+    <h1 id="displayHeading">Aguardando o próximo sorteio</h1>
+    <p id="displayMessage" class="display-message">Prepare-se para a abertura da próxima caixa.</p>
+    <div id="crateWindow" class="crate-window" role="img" aria-label="Caixas numeradas do sorteio">
+      <div class="crate-marker" aria-hidden="true"></div>
+      <div id="crateTrack" class="crate-track"></div>
+    </div>
+    <div id="spinProgress" class="spin-progress" aria-hidden="true"><span></span></div>
+    <div class="result" aria-live="polite">
+      <span id="resultLabel">AGUARDANDO SORTEIO</span>
+      <strong id="resultNumber">---</strong>
+    </div>
+    <p id="screenHint" class="screen-hint">O resultado será revelado aqui no telão.</p>
+  </main>
+</body>
+</html>

@@ -1,7 +1,55 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#009999"><title>Inscrever-me para o sorteio | Siemens Energy</title><link rel="stylesheet" href="siemens.css"></head>
-<body><header><a href="index.html" class="brand" aria-label="Siemens Energy Sorteio"><span class="brand-name">SIEMENS<span class="energy">ENERGY</span></span><span class="brand-divider"></span><span class="brand-event">SORTEIO</span></a><a href="sorteio.php" class="staff-link">Acesso da equipe</a></header><main><section class="card"><div class="eyebrow">SORTEIO • CORREDORES</div><h1 id="heading">Inscrever-me para o sorteio</h1><p id="intro">Informe o número do peito para participar.</p><form id="signup"><label for="numero">Número do peito</label><input id="numero" name="numero" type="number" min="1" max="3000" required placeholder="01 a 3000"><button>Confirmar inscrição <span aria-hidden="true">→</span></button></form><div id="message" role="status"></div><div class="brand-footer"><span>SIEMENS ENERGY</span></div></section></main>
-<script>
-const api=(a,data={})=>fetch('api.php?action='+a,{method:a==='status'?'GET':'POST',headers:{'Content-Type':'application/json'},body:a==='status'?undefined:JSON.stringify(data)}).then(async r=>{let x=await r.json();if(!r.ok)throw Error(x.error||'Erro no servidor');return x});
-async function check(){try{const x=await api('status');if(x.closed){document.getElementById('heading').textContent='Inscrições finalizadas';document.getElementById('intro').textContent='As inscrições para este sorteio foram encerradas.';document.getElementById('signup').hidden=true}}catch(e){document.getElementById('message').textContent=e.message}}
-document.getElementById('signup').addEventListener('submit',async e=>{e.preventDefault();const button=e.target.querySelector('button'),m=document.getElementById('message');button.disabled=true;m.textContent='';try{const x=await api('register',{numero:document.getElementById('numero').value});m.textContent=x.message;e.target.reset()}catch(err){m.textContent=err.message}finally{button.disabled=false}});check();
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#4b0b70">
+  <title>Sorteio em caixas Omterra | Versão 2</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="omterra.css?v=4">
+</head>
+<body class="wheel-page">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Omterra">
+      <span class="omterra-brand" aria-hidden="true">
+        <span class="omterra-wordmark">omterra</span>
+        <span class="omterra-progress"><i></i><i></i><i></i><i></i></span>
+      </span>
+    </a>
+  </header>
+  <main class="wheel-layout">
+    <section class="wheel-copy">
+      <span class="eyebrow"><i></i> VERSÃO 2 &bull; SORTEIO DIRETO</span>
+      <h1 id="wheelTitle">Sorteio <em>Omterra</em></h1>
+      <p id="wheelSubtitle">Abra uma caixa para sortear um número de 1 a 850. Cada número sai uma única vez.</p>
+      <div class="wheel-cta">
+        <button id="spinButton" class="button button-lime" type="button" disabled>Carregando sorteio…</button>
+        <button id="openScreenButton" class="button button-purple" type="button">Abrir telão CS</button>
+        <button id="soundToggleButton" class="button button-sound" type="button" aria-label="Ativar efeitos sonoros" aria-pressed="false">Som desligado</button>
+        <button id="resetButton" class="button button-reset" type="button" disabled>Resetar números</button>
+        <span id="numberCount" class="prize-count" aria-live="polite">Carregando números…</span>
+      </div>
+      <details class="drawn-history">
+        <summary id="historyHeading">Histórico de números sorteados</summary>
+        <ol id="winnerHistory"></ol>
+      </details>
+      <p id="raffleError" class="raffle-error" role="alert" hidden></p>
+    </section>
+    <section class="wheel-stage" aria-label="Estado do telão">
+      <div class="wheel-glow" aria-hidden="true"></div>
+      <div class="screen-preview">
+        <span class="screen-preview-label">TRANSMISSÃO DO SORTEIO</span>
+        <span class="screen-preview-icon" aria-hidden="true">▣</span>
+        <strong id="screenStatus" aria-live="polite">Telão ainda não aberto</strong>
+        <p>A animação de caixas CS será exibida na janela do telão.</p>
+      </div>
+      <div id="winnerLabel" class="winner-label" aria-live="polite">ÚLTIMO NÚMERO<strong id="lastWinner">---</strong></div>
+      <div class="wheel-caption"><span class="caption-line"></span> O RESULTADO SERÁ EXIBIDO NO TELÃO <span class="caption-line"></span></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <span>OMTERRA <b>&bull;</b> SORTEIO SEM REPETIÇÃO</span>
+  </footer>
+  <script src="roleta-v2.js?v=7" defer></script>
+</body>
+</html>
