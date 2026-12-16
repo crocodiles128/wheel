@@ -1,6 +1,6 @@
 # Licença proprietária — todos os direitos reservados
 
-**Titular indicado:** [PREENCHA COM SEU NOME OU RAZÃO SOCIAL]  
+**Titular indicado:** Lucas José Campos da Rocha  
 **Ano:** 2026
 
 Este aviso aplica-se ao código-fonte e aos materiais originais deste projeto que sejam de titularidade do Titular indicado acima (o “Software”). Não abrange bibliotecas, ferramentas, marcas, imagens, dados ou outros materiais pertencentes a terceiros, que permanecem sujeitos aos respectivos direitos e licenças.
